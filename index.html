@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Thi B1 600 Câu" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>600 Câu Hỏi Sát Hạch GPLX Hạng B — Cục CSGT (Không Quảng Cáo)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">600</div>
+        <div>
+          <h1>Ôn Thi 600 Câu Lý Thuyết GPLX (Cục CSGT)</h1>
+          <p class="subtitle">Tích chọn để xem ngay Đúng / Sai • Tự động lưu câu sai để làm lại • 0% Quảng cáo</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="exam-selector">
+          <label for="modeSelect">Chế độ:</label>
+          <select id="modeSelect" aria-label="Chọn chế độ ôn tập">
+            <option value="all600">Toàn bộ 600 câu (Câu 1 – 600)</option>
+            <option value="random30">Đề thi ngẫu nhiên 30 câu (Chuẩn B1)</option>
+            <option value="wrongBank">Làm lại các câu đã sai (0)</option>
+            <option value="ch1">Chương I: Quy định chung &amp; Quy tắc GT (180 câu)</option>
+            <option value="ch2">Chương II: Văn hóa, Đạo đức, PCCC (25 câu)</option>
+            <option value="ch3">Chương III: Kỹ thuật lái xe (58 câu)</option>
+            <option value="ch4">Chương IV: Cấu tạo &amp; Sửa chữa (37 câu)</option>
+            <option value="ch5">Chương V: Báo hiệu đường bộ (185 câu)</option>
+            <option value="ch6">Chương VI: Sa hình &amp; Tình huống (115 câu)</option>
+          </select>
+        </div>
+
+        <button id="newRandomBtn" class="btn btn-outline" hidden>🎲 Đổi đề ngẫu nhiên</button>
+
+        <div class="timer-box" id="timerBox" hidden title="Thời gian làm bài chuẩn 20 phút">
+          <span>⏱</span>
+          <span id="timerDisplay">20:00</span>
+          <button id="toggleTimerBtn" class="btn-icon" title="Tạm dừng / Tiếp tục" aria-label="Tạm dừng hoặc tiếp tục">⏸</button>
+        </div>
+
+        <button id="resetBtn" class="btn btn-secondary">Làm lại</button>
+        <button id="finishBtn" class="btn btn-primary">Tổng kết</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="quiz-area">
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span>Vị trí:</span>
+          <strong id="currentPos">1</strong>/<span id="totalPos">600</span>
+        </div>
+        <div class="stat-pill stat-correct">
+          <span>✓ Đúng:</span>
+          <strong id="correctCount">0</strong>
+        </div>
+        <div class="stat-pill stat-wrong">
+          <span>✕ Sai:</span>
+          <strong id="wrongCount">0</strong>
+        </div>
+        <div class="stat-pill stat-saved-wrong" id="savedWrongPill" role="button" tabindex="0" title="Bấm để chuyển sang làm lại các câu đã sai">
+          <span>🔁 Kho câu sai:</span>
+          <strong id="savedWrongCount">0</strong>
+        </div>
+      </div>
+
+      <article class="question-card" id="questionCard">
+        <div class="question-meta">
+          <span class="badge badge-category" id="questionCategory">Chương I</span>
+          <span class="badge badge-qid" id="questionIdBadge">Câu số 1</span>
+        </div>
+
+        <h2 class="question-text" id="questionText">Đang tải câu hỏi...</h2>
+
+        <div class="question-media" id="questionMedia" hidden>
+          <img id="questionImg" src="" alt="Hình minh họa câu hỏi" />
+        </div>
+
+        <div class="options-list" id="optionsList" role="radiogroup" aria-label="Các phương án trả lời"></div>
+
+        <div class="explanation-box" id="explanationBox" hidden>
+          <div class="explanation-header" id="explanationHeader"></div>
+          <p class="explanation-text" id="explanationText"></p>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>🎉 Bạn chưa có câu nào bị sai (hoặc đã làm đúng hết các câu sai)!</p>
+          <button id="backTo600Btn" class="btn btn-primary">Quay lại bộ 600 câu</button>
+        </div>
+      </article>
+
+      <div class="nav-actions">
+        <button id="prevBtn" class="btn btn-secondary">← Câu trước</button>
+        <span class="shortcut-hint">Phím tắt: <strong>1–4</strong> chọn đáp án • <strong>← / →</strong> chuyển câu</span>
+        <button id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <h3 id="sidebarTitle">Danh sách câu hỏi</h3>
+          <span class="pass-rule" id="sidebarRule">600 câu</span>
+        </div>
+
+        <div class="jump-row">
+          <input type="number" id="jumpInput" min="1" max="600" placeholder="Nhập số câu (vd: 305)..." />
+          <button id="jumpBtn" class="btn btn-secondary btn-sm">Đi tới</button>
+        </div>
+
+        <div class="filter-row">
+          <button class="chip active" data-filter="all">Tất cả</button>
+          <button class="chip" data-filter="unanswered">Chưa làm</button>
+          <button class="chip" data-filter="wrong">Làm sai</button>
+        </div>
+
+        <div class="question-grid" id="questionGrid"></div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="dot dot-current"></span> Đang xem</div>
+          <div class="legend-item"><span class="dot dot-correct"></span> Đúng</div>
+          <div class="legend-item"><span class="dot dot-wrong"></span> Sai</div>
+        </div>
+
+        <div class="sidebar-tools">
+          <button id="redoWrongBtn" class="btn btn-outline btn-full" disabled>🔁 Làm lại câu sai (0)</button>
+          <button id="clearWrongBtn" class="btn btn-ghost btn-full" hidden>Xóa danh sách câu sai</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Đóng">✕</button>
+      <div class="result-verdict" id="resultVerdict"></div>
+      <h2 id="resultTitle">Tổng kết bài làm</h2>
+      <p class="result-subtitle" id="resultSubtitle"></p>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <span class="label">Số câu đúng</span>
+          <strong id="resCorrect">0</strong>
+        </div>
+        <div class="result-stat">
+          <span class="label">Số câu sai</span>
+          <strong id="resWrong">0</strong>
+        </div>
+        <div class="result-stat">
+          <span class="label">Chưa trả lời</span>
+          <strong id="resUnanswered">0</strong>
+        </div>
+        <div class="result-stat">
+          <span class="label">Kho câu sai tích lũy</span>
+          <strong id="resSavedWrong">0</strong>
+        </div>
+      </div>
+
+      <div class="result-wrong-list" id="resultWrongList"></div>
+
+      <div class="modal-actions">
+        <button id="modalRedoWrongBtn" class="btn btn-outline" hidden>🔁 Làm lại các câu sai</button>
+        <button id="modalReviewBtn" class="btn btn-secondary">Xem lại bài</button>
+        <button id="modalRetryBtn" class="btn btn-primary">Làm lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

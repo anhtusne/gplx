@@ -1,0 +1,25 @@
+{
+  "name": "Ôn Thi 600 Câu Lý Thuyết GPLX Hạng B",
+  "short_name": "Thi B1 600 Câu",
+  "description": "Ôn tập 600 câu hỏi sát hạch GPLX cơ giới đường bộ Cục CSGT, hiển thị đúng/sai tức thì, lưu câu sai làm lại, 0% quảng cáo.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
