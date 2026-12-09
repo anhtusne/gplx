@@ -23,9 +23,6 @@
   const questionMediaEl = document.getElementById("questionMedia");
   const questionImgEl = document.getElementById("questionImg");
   const optionsListEl = document.getElementById("optionsList");
-  const explanationBoxEl = document.getElementById("explanationBox");
-  const explanationHeaderEl = document.getElementById("explanationHeader");
-  const explanationTextEl = document.getElementById("explanationText");
   const emptyStateEl = document.getElementById("emptyState");
   const backTo600Btn = document.getElementById("backTo600Btn");
 
@@ -293,7 +290,6 @@
       questionTextEl.hidden = true;
       questionMediaEl.hidden = true;
       optionsListEl.innerHTML = "";
-      explanationBoxEl.hidden = true;
       emptyStateEl.hidden = false;
       currentPosEl.textContent = 0;
       totalPosEl.textContent = 0;
@@ -359,22 +355,6 @@
       btn.addEventListener("click", () => selectAnswer(idx));
       optionsListEl.appendChild(btn);
     });
-
-    if (isAnswered) {
-      const isCorrect = chosen === q.answer;
-      explanationBoxEl.hidden = false;
-      explanationBoxEl.className = `explanation-box ${isCorrect ? "correct" : "wrong"}`;
-      if (isCorrect && currentMode === "wrongBank") {
-        explanationHeaderEl.textContent = "✓ Chính xác! (Đã gỡ khỏi danh sách câu sai)";
-      } else {
-        explanationHeaderEl.textContent = isCorrect
-          ? "✓ Chính xác!"
-          : `✕ Chưa đúng — Đáp án đúng là ý số ${q.answer + 1}`;
-      }
-      explanationTextEl.textContent = `Đáp án đúng: "${q.options[q.answer]}"`;
-    } else {
-      explanationBoxEl.hidden = true;
-    }
 
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === activeQuestions.length - 1;

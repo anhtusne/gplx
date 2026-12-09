@@ -1,4 +1,4 @@
-const CACHE_NAME = "thi-b1-600-v1";
+const CACHE_NAME = "thi-b1-600-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
